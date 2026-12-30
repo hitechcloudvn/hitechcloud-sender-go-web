@@ -1,8 +1,23 @@
-# HiTechCloud Sender cho các framework web Go
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Sender cho Go web: Webhook HiTechCloud Sender đã kiểm chữ ký cho net/http, Gin, Echo và Fiber"></p>
 
-[English](README.md)
+# HiTechCloud Sender cho Go web
 
-Gói tích hợp Go cho webhook [HiTechCloud Sender](https://developers.hitechcloud.vn/sdk) và [SDK Go HiTechCloud Sender](https://github.com/hitechcloudvn/hitechcloud-sender-sdk): middleware net/http ở module gốc, adapter Gin, Echo v5 và Fiber v3 ở các module con, xây trên [`hitechcloud-go-core`](https://github.com/hitechcloudvn/hitechcloud-go-core).
+[English](README.md) · **Tiếng Việt**
+
+Middleware Go nhận webhook từ HiTechCloud Sender. Middleware kiểm chữ ký, đọc sự kiện rồi mới gọi handler của bạn, nhờ đó bạn ngừng gửi tới địa chỉ đó mà biết chắc ai gửi. Gói còn chia sẻ một client SDK giữa các handler. Dành cho dịch vụ Go dùng net/http, Gin, Echo v5 hoặc Fiber v3; module gốc cần Go 1.21 trở lên.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-sender-go-web-vi.pptx), [PDF](docs/presentation/hitechcloud-sender-go-web-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Webhook gửi thư trong Go: Kiểm chữ ký; Sự kiện đã đọc; Bốn framework; Client dùng chung; Lỗi rõ ràng; Cấu hình từ biến môi trường"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Có sự kiện → Middleware kiểm tra → Handler chạy → Yêu cầu sai bị chặn"></p>
+
+## Các module
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-sender-go-web/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-sender-go-web/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 | Module | Đường dẫn import |
 | --- | --- |
@@ -10,6 +25,8 @@ Gói tích hợp Go cho webhook [HiTechCloud Sender](https://developers.hitechcl
 | Gin | `github.com/hitechcloudvn/hitechcloud-sender-go-web/gin` (package `sendergin`) |
 | Echo v5 | `github.com/hitechcloudvn/hitechcloud-sender-go-web/echo` (package `senderecho`) |
 | Fiber v3 | `github.com/hitechcloudvn/hitechcloud-sender-go-web/fiber` (package `senderfiber`) |
+
+Xây trên [`hitechcloud-go-core`](https://github.com/hitechcloudvn/hitechcloud-go-core) và client Go trong [SDK HiTechCloud Sender](https://github.com/hitechcloudvn/hitechcloud-sender-sdk). Mỗi adapter là một module riêng nên dịch vụ net/http không phải tải framework khác.
 
 ## Cài đặt
 
@@ -26,6 +43,8 @@ go get github.com/hitechcloudvn/hitechcloud-sender-go-web/gin@v0.1.0     # hoặ
 | `HITECHCLOUD_SENDER_URL` | Địa chỉ API (mặc định `https://api-sender.hitechcloud.vn/v1`) |
 | `HITECHCLOUD_SENDER_KEY`, `HITECHCLOUD_SENDER_SECRET` | Thông tin xác thực API cho client dùng chung |
 | `HITECHCLOUD_SENDER_TIMEOUT`, `HITECHCLOUD_SENDER_MAX_RETRIES` | Thời gian chờ (giây) và số lần thử lại của client |
+
+Sender API dùng khoá bearer: chỉ cần `_KEY`, để trống `_SECRET`.
 
 ## net/http
 
@@ -85,3 +104,7 @@ Mỗi bản phát hành gắn tag cho mọi module: `v0.1.0`, `gin/v0.1.0`, `ech
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
